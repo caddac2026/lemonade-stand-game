@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemonade Stand Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍋 Lemonade Stand 🍋</h1>
+        
+        <div class="game-board">
+            <!-- Game Stats -->
+            <div class="stats-panel">
+                <div class="stat">
+                    <span class="label">Day:</span>
+                    <span class="value" id="dayDisplay">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Money:</span>
+                    <span class="value money" id="moneyDisplay">$10.00</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Cups:</span>
+                    <span class="value" id="cupsDisplay">20</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Lemons:</span>
+                    <span class="value" id="lemonsDisplay">5</span>
+                </div>
+            </div>
+
+            <!-- Game Status -->
+            <div class="status-panel" id="statusPanel">
+                <p id="statusMessage">Good morning! What will you do today?</p>
+            </div>
+
+            <!-- Day Phase Display -->
+            <div class="phase-panel" id="phasePanel" style="display:none;">
+                <div class="phase-info">
+                    <h2 id="phaseTitle">Morning</h2>
+                    <p id="phaseDescription">Time to prepare for the day!</p>
+                    <div class="phase-content" id="phaseContent"></div>
+                </div>
+            </div>
+
+            <!-- Morning Actions -->
+            <div class="actions-panel" id="morningActions">
+                <h3>Morning - Buy Supplies</h3>
+                <div class="action-group">
+                    <div class="input-group">
+                        <label>Cups (10¢ each)</label>
+                        <input type="number" id="cupsInput" min="0" value="0">
+                        <span id="cupsCost">$0.00</span>
+                    </div>
+                    <div class="input-group">
+                        <label>Lemons (5¢ each)</label>
+                        <input type="number" id="lemonsInput" min="0" value="0">
+                        <span id="lemonsCost">$0.00</span>
+                    </div>
+                    <div class="input-group">
+                        <label>Sugar (25¢ per batch)</label>
+                        <input type="number" id="sugarInput" min="0" value="0">
+                        <span id="sugarCost">$0.00</span>
+                    </div>
+                </div>
+                <div class="total-cost">
+                    <span>Total Cost:</span>
+                    <span id="totalCost" class="money">$0.00</span>
+                </div>
+                <button class="btn btn-primary" onclick="buySupplies()">Buy Supplies & Continue</button>
+            </div>
+
+            <!-- Afternoon Actions -->
+            <div class="actions-panel" id="afternoonActions" style="display:none;">
+                <h3>Afternoon - Set Price</h3>
+                <div class="action-group">
+                    <div class="input-group">
+                        <label>Price per cup ($)</label>
+                        <input type="number" id="priceInput" min="0.10" step="0.05" value="0.50">
+                    </div>
+                    <div class="price-guide">
+                        <p>💡 Tip: Higher price = fewer customers but more profit per cup</p>
+                        <p>💡 Tip: Lower price = more customers but less profit per cup</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="setPrice()">Set Price & Open Stand</button>
+            </div>
+
+            <!-- Sales Phase -->
+            <div class="actions-panel" id="salesPhase" style="display:none;">
+                <h3>Sales Phase</h3>
+                <div id="salesInfo" class="sales-info"></div>
+                <button class="btn btn-primary" onclick="endDay()">End Day</button>
+            </div>
+
+            <!-- Game Over -->
+            <div class="actions-panel" id="gameOverPanel" style="display:none;">
+                <h2 id="gameOverTitle">Game Over!</h2>
+                <p id="gameOverMessage"></p>
+                <button class="btn btn-primary" onclick="startNewGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
